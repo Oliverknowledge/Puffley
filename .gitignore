@@ -54,3 +54,6 @@ Config/Secrets.xcconfig
 # Raw reel footage: hundreds of MB of .mov, regenerable with scripts/record-reel.sh.
 # Only the encoded GIFs in docs/media are committed.
 .demo-reel/
+
+**/.omc/state/
+**/.omc/sessions/
