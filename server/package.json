@@ -1,0 +1,12 @@
+{
+  "name": "puffley-claude-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Puffley's Claude preparation-planner proxy: holds the Anthropic key, builds the trusted system prompt, validates I/O, fails closed.",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node index.js",
+    "check": "for f in *.js; do [ \"$f\" = worker.js ] && continue; node --check \"$f\" || exit 1; done && node --input-type=module --check < worker.js && node selftest.js"
+  }
+}

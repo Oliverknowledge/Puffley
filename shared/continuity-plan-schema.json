@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://puffley.app/schema/continuity-plan/v1",
+  "title": "ContinuityPlan",
+  "description": "What a clinician delegates to Puffley between appointments. Every field must be traceable to something the clinician actually said: each item carries `source`, the verbatim words that produced it. An item with no verbatim source is rejected, not repaired \u2014 the clinician's intent is the only authority in this document.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "planId",
+    "issuedAt",
+    "clinician",
+    "patientFirstName",
+    "goal",
+    "triggers",
+    "allowedInterventions",
+    "prohibitedTopics",
+    "escalationRules",
+    "confidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1 = original. 2 adds the optional `taper`, which pre-fills the patient's own plan. A v1 document must not carry `taper`."
+    },
+    "planId": {
+      "type": "string",
+      "description": "Stable id so a re-import replaces rather than duplicates."
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "clinician": {
+      "type": "object",
+      "required": [
+        "displayName"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Shown to the patient as the author of the plan. This is what makes clinician authorship TRUE rather than implied."
+        }
+      }
+    },
+    "patientFirstName": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "goal": {
+      "$ref": "#/definitions/sourcedText",
+      "description": "One imperative goal in plain English."
+    },
+    "triggers": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/definitions/sourcedText"
+      },
+      "description": "Contexts the clinician named as hard. Absent means absent \u2014 never inferred."
+    },
+    "allowedInterventions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/sourcedText"
+          }
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "delay",
+              "breathing",
+              "walk",
+              "water",
+              "reflect",
+              "other"
+            ]
+          }
+        }
+      },
+      "description": "What Puffley MAY do. Anything not listed is not permitted."
+    },
+    "prohibitedTopics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "enum": [
+              "medication",
+              "diagnosis",
+              "dosage",
+              "referral",
+              "other-clinical"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      },
+      "description": "What Puffley must refuse. `medication` is ALWAYS enforced by the app whether or not it appears here \u2014 the plan can add prohibitions, never remove them."
+    },
+    "escalationRules": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "condition",
+          "action",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "action": {
+            "enum": [
+              "book-appointment",
+              "contact-clinician",
+              "seek-support"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      },
+      "description": "Puffley advises the PATIENT. It never pages a clinician \u2014 see docs."
+    },
+    "reviewDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "patientSummary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 320,
+      "description": "Plain second-person summary shown in the app. Must never contain clinical terms even if the clinician said them."
+    },
+    "outOfScope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "heard",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "heard": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "reason": {
+            "enum": [
+              "medication",
+              "diagnosis",
+              "dose",
+              "referral",
+              "other-clinical"
+            ]
+          }
+        }
+      },
+      "description": "Clinical things the clinician said that were deliberately NOT delegated. Shown to the clinician; never sent to the patient app."
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "overall"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "uncertain": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": "What the model was unsure about. Uncertainty is REPORTED, never resolved by guessing."
+        }
+      }
+    },
+    "taper": {
+      "$ref": "#/definitions/taper"
+    }
+  },
+  "definitions": {
+    "sourcedText": {
+      "type": "object",
+      "required": [
+        "text",
+        "source"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "VERBATIM, contiguous substring of the transcript. Validated server-side; a quote that is not genuinely present rejects the whole plan."
+        }
+      }
+    },
+    "taper": {
+      "type": "object",
+      "required": [
+        "currentPerDay"
+      ],
+      "additionalProperties": false,
+      "description": "The numbers the patient's app actually runs on. Every count is a sourcedText so it carries the words that produced it; a number with no quote is refused like any other item. The patient confirms these in onboarding before they take effect.",
+      "properties": {
+        "currentPerDay": {
+          "$ref": "#/definitions/sourcedCount",
+          "description": "Puffs a day now."
+        },
+        "targetPerDay": {
+          "$ref": "#/definitions/sourcedCount",
+          "description": "Where they are heading, if a target was named."
+        },
+        "weeklyReductionPercent": {
+          "type": "integer",
+          "enum": [
+            5,
+            10,
+            15
+          ],
+          "description": "The weekly decrease. NOT inferred from tone - either stated outright or answered by the clinician when asked. Constrained to the rates the app can express."
+        },
+        "reachesPerDay": {
+          "$ref": "#/definitions/sourcedCount",
+          "description": "How many times a day they reach for it, if said. Pre-fills onboarding's times-per-day helper."
+        }
+      }
+    },
+    "sourcedCount": {
+      "type": "object",
+      "required": [
+        "value",
+        "source"
+      ],
+      "additionalProperties": false,
+      "description": "A number the clinician stated, and the words they stated it in. `value` is an integer rather than text because the app does arithmetic with it; `source` is held to the same verbatim rule as every other item and must contain the number.",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "VERBATIM, contiguous substring of one transcript turn, containing the number."
+        }
+      }
+    }
+  }
+}

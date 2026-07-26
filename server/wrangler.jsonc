@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "puffley-proxy",
+  "main": "worker.js",
+
+  // Today's date on a new project, per Workers guidance: the compatibility date pins
+  // runtime behaviour, so a Worker deployed later gets exactly the semantics this code
+  // was written and verified against.
+  "compatibility_date": "2026-07-25",
+
+  // The shared modules are CommonJS (`require`/`module.exports`) and are imported
+  // unchanged by both the Node server and this Worker. `nodejs_compat` is what lets
+  // the bundler resolve that interop rather than forcing a fork of 17 files whose
+  // contents are the safety-critical part of this service.
+  "compatibility_flags": ["nodejs_compat"],
+
+  "observability": {
+    "enabled": true,
+    // Every request: this is a low-volume clinical proxy, and a sampled log is no use
+    // when the thing being debugged is one clinician's failed consultation.
+    "head_sampling_rate": 1
+  },
+
+  // Non-secret configuration only. The three API keys are set with
+  // `wrangler secret put` and never appear in this file or in version control.
+  "vars": {
+    "ANTHROPIC_MODEL": "claude-sonnet-5",
+    "AGENT_MODEL": "claude-sonnet-5",
+    "CONSULT_MODEL": "claude-sonnet-5"
+  }
+}
