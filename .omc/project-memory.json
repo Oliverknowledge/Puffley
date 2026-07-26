@@ -1,0 +1,449 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1784925583175,
+  "projectRoot": "/Users/oliver_stevenson/Documents/puffley",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "scripts"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "Config": {
+      "path": "Config",
+      "purpose": "Configuration files",
+      "fileCount": 1,
+      "lastAccessed": 1784925583165,
+      "keyFiles": [
+        "Puffley-Info.plist"
+      ]
+    },
+    "Puffley": {
+      "path": "Puffley",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "Puffley.entitlements",
+        "PuffleyApp.swift"
+      ]
+    },
+    "Puffley.xcodeproj": {
+      "path": "Puffley.xcodeproj",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "project.pbxproj"
+      ]
+    },
+    "PuffleyTests": {
+      "path": "PuffleyTests",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "APIContractConformanceTests.swift",
+        "GalleryOverflowVerificationTests.swift",
+        "MascotTests.swift",
+        "NoPunitiveRedTests.swift",
+        "Phase1ValidationChecklist.md"
+      ]
+    },
+    "PuffleyUITests": {
+      "path": "PuffleyUITests",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "AgentFlowUITest.swift",
+        "CravingFlowUITest.swift",
+        "UnderstandingFlowUITest.swift"
+      ]
+    },
+    "PuffleyWidgets": {
+      "path": "PuffleyWidgets",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "Info.plist",
+        "PuffleyWidgets.entitlements"
+      ]
+    },
+    "design-references": {
+      "path": "design-references",
+      "purpose": null,
+      "fileCount": 9,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "Screenshot 2026-07-20 at 16.23.59.png",
+        "Screenshot 2026-07-20 at 16.24.26.png",
+        "Screenshot 2026-07-20 at 16.24.29.png",
+        "Screenshot 2026-07-20 at 16.24.38.png",
+        "Screenshot 2026-07-20 at 16.26.13.png"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 24,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "atmospheric-redesign-contract.md",
+        "claude-planner-api-contract.md",
+        "closed-loop-architecture-contract.md",
+        "craving-recommendation-api-contract.md",
+        "craving-replay-api-contract.md"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 1,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "demo-leaving-work.sh"
+      ]
+    },
+    "server": {
+      "path": "server",
+      "purpose": null,
+      "fileCount": 21,
+      "lastAccessed": 1784925583166,
+      "keyFiles": [
+        "README.md",
+        "agentPrompt.js",
+        "agentValidate.js",
+        "index.js",
+        "momentPrompt.js"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "Puffley/PuffleyApp.swift",
+      "accessCount": 201,
+      "lastAccessed": 1785059779927,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/State/CravingState.swift",
+      "accessCount": 23,
+      "lastAccessed": 1785001696210,
+      "type": "file"
+    },
+    {
+      "path": "server/index.js",
+      "accessCount": 16,
+      "lastAccessed": 1784995385552,
+      "type": "file"
+    },
+    {
+      "path": "Puffley.xcodeproj/project.pbxproj",
+      "accessCount": 9,
+      "lastAccessed": 1785066404798,
+      "type": "file"
+    },
+    {
+      "path": "docs/ui-spec.md",
+      "accessCount": 8,
+      "lastAccessed": 1784563438347,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Views/ClosedView.swift",
+      "accessCount": 7,
+      "lastAccessed": 1784987053918,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Recovery/PersonalPatterns/Views/PatternFindingCard.swift",
+      "accessCount": 5,
+      "lastAccessed": 1784843727529,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/ReplayCopy.swift",
+      "accessCount": 5,
+      "lastAccessed": 1784928952781,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/ClaudePlanner/Understanding/ClaudeUnderstandingProvider.swift",
+      "accessCount": 4,
+      "lastAccessed": 1784987206234,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Understanding/Understanding.swift",
+      "accessCount": 4,
+      "lastAccessed": 1784995371615,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/DevSupport/DemoDataSeeder.swift",
+      "accessCount": 4,
+      "lastAccessed": 1785055688373,
+      "type": "file"
+    },
+    {
+      "path": "server/selftest.js",
+      "accessCount": 3,
+      "lastAccessed": 1784824133975,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/ReplayState.swift",
+      "accessCount": 3,
+      "lastAccessed": 1784825262792,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/DevSupport/DebugReplayFixtures.swift",
+      "accessCount": 3,
+      "lastAccessed": 1784825824627,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/ReplayTypes.swift",
+      "accessCount": 3,
+      "lastAccessed": 1784843505543,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/ReplayProvider.swift",
+      "accessCount": 3,
+      "lastAccessed": 1784988537916,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Interventions/InterventionKind.swift",
+      "accessCount": 3,
+      "lastAccessed": 1785000785329,
+      "type": "file"
+    },
+    {
+      "path": "Puffley.xcodeproj/xcshareddata/xcschemes/Puffley.xcscheme",
+      "accessCount": 2,
+      "lastAccessed": 1784564716351,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/OnDeviceReplayBuilder.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784824759148,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Models/Craving.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784824770885,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Replay/ReplayWire.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784824771657,
+      "type": "file"
+    },
+    {
+      "path": "server/replayPrompt.js",
+      "accessCount": 2,
+      "lastAccessed": 1784825833346,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.23.59.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842907620,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.24.26.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842908060,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.24.29.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842909115,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.24.38.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842909284,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.26.13.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842920999,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.27.53.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842921461,
+      "type": "file"
+    },
+    {
+      "path": "design-references/Screenshot 2026-07-20 at 16.28.11.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842922502,
+      "type": "file"
+    },
+    {
+      "path": "design-references/mascot.png",
+      "accessCount": 2,
+      "lastAccessed": 1784842922604,
+      "type": "file"
+    },
+    {
+      "path": "server/understandValidate.js",
+      "accessCount": 2,
+      "lastAccessed": 1784891305554,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Understanding/CrisisScreener.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784986765778,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Craving/Understanding/CravingTrigger.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784986969523,
+      "type": "file"
+    },
+    {
+      "path": "PuffleyTests/Craving/Understanding/ClaudeUnderstandingProviderTests.swift",
+      "accessCount": 2,
+      "lastAccessed": 1784986984339,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Assets.xcassets/Contents.json",
+      "accessCount": 1,
+      "lastAccessed": 1784564568067,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "accessCount": 1,
+      "lastAccessed": 1784564569485,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "accessCount": 1,
+      "lastAccessed": 1784564571916,
+      "type": "file"
+    },
+    {
+      "path": "PuffleyTests/PuffleyTests.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784564574523,
+      "type": "file"
+    },
+    {
+      "path": "docs/phase-1-api-contract.md",
+      "accessCount": 1,
+      "lastAccessed": 1784564849757,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/ClaudePlanner/Patterns/PatternsSynthesisWire.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784823510053,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/ClaudePlanner/Patterns/HTTPPatternsSynthesisProvider.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784823510532,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/ClaudePlanner/Understanding/UnderstandingWire.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784823526762,
+      "type": "file"
+    },
+    {
+      "path": "server/understandPrompt.js",
+      "accessCount": 1,
+      "lastAccessed": 1784823528650,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Recovery/Models/Preparation.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784823534778,
+      "type": "file"
+    },
+    {
+      "path": "server/validate.js",
+      "accessCount": 1,
+      "lastAccessed": 1784823573707,
+      "type": "file"
+    },
+    {
+      "path": "Puffley/Features/Recovery/PersonalPatterns/PersonalPatternsState.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784823574817,
+      "type": "file"
+    },
+    {
+      "path": "docs/craving-replay-api-contract.md",
+      "accessCount": 1,
+      "lastAccessed": 1784823797998,
+      "type": "file"
+    },
+    {
+      "path": "server/replayValidate.js",
+      "accessCount": 1,
+      "lastAccessed": 1784824088736,
+      "type": "file"
+    },
+    {
+      "path": "PuffleyTests/Craving/Replay/OnDeviceReplayBuilderTests.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784824462306,
+      "type": "file"
+    },
+    {
+      "path": "PuffleyTests/Craving/Replay/ReplayValidatorTests.swift",
+      "accessCount": 1,
+      "lastAccessed": 1784824494118,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Transport Security: allow the app to reach the local Claude proxy
+	     over http://localhost during development/demo (claude-planner-api-contract
+	     §0). NSAllowsLocalNetworking permits localhost/link-local without HTTPS
+	     and does NOT open arbitrary insecure loads. A real deployment uses HTTPS. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- Optional on-device dictation for the "what's making this harder?" input
+	     (craving-understanding contract §8). Used only when the user taps the mic;
+	     transcription is on-device where the locale supports it. -->
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Puffley can turn what you say into text so you can tell it what's making a craving harder, hands-free. This is optional.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Puffley uses the microphone only while you're dictating what's making a craving harder. This is optional.</string>
+	<!-- Opt-in location for the Real-World Recovery Agent: if you save a Work
+	     region, Puffley notices when you leave it during a window that has preceded
+	     cravings and can offer your prepared pause. Coordinates never leave the
+	     device; only a "left work" fact is derived on-device (real-world-agent
+	     contract). Entirely optional and off until you turn it on. -->
+	<!-- Reading a clinician's Continuity Plan QR code. Used only while the scanner
+	     is on screen, and only to read the code in front of it: the plan travels
+	     inside the code, so nothing is photographed, stored or uploaded. The paste
+	     path exists precisely so this is never required. -->
+	<!-- Deep link for importing a clinician's Continuity Plan. The plan travels
+	     INSIDE the link, so this opens nothing on the network; it is the same
+	     payload the QR carries, handed over by tap instead of by camera. Present
+	     because the Simulator has no camera, which is where the demo runs. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.puffley.Puffley.plan</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>puffley</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Puffley uses the camera only to read the plan code your clinician shows you. Nothing is photographed or saved, and you can paste the code instead.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>If you save your work location, Puffley can notice when you leave it during a time that's been hard before, and offer your prepared pause. Your location never leaves your device. This is optional.</string>
+	<!-- Injected at build time from Config/Secrets.xcconfig, which is gitignored.
+	     Empty in any build that has no xcconfig, which is the safe state: the app then
+	     sends no key and the proxy refuses it. -->
+	<key>PuffleyProxySecret</key>
+	<string>$(PUFFLEY_PROXY_SECRET)</string>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+build/
+DerivedData/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# OMC volatile session state (planning artifacts under .omc/plans, .omc/specs,
+# .omc/drafts are tracked; per-session runtime state is not)
+.omc/state/
+.omc/sessions/
+
+# Injected by tooling
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Local secrets (belt-and-suspenders; server/.gitignore also covers this)
+.env
+**/.env
+
+# Clinician console (speed-run build)
+clinician/node_modules/
+clinician/.env
+.env
+*.env.local
+.dev.vars
+Config/Secrets.xcconfig
+
+# Wrangler local build/state cache — machine-specific, never committed.
+.wrangler/
+
+# Fallback build dir used by scripts/demo-reset.sh when nothing is built yet.
+.demo-build/
+.demo-dryrun/
+.demo-flags/
+
+# Raw reel footage: hundreds of MB of .mov, regenerable with scripts/record-reel.sh.
+# Only the encoded GIFs in docs/media are committed.
+.demo-reel/
